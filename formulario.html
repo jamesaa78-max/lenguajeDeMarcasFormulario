@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="/formulario/formulario.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playwrite+NO:wght@100..400&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+<h1>Formulario de Presentación</h1>
+
+<p>Completa los siguientes campos para presentarte:</p>
+
+<form id="FormularioP">
+    <label for="nombre">Tu nombre:</label>
+<input type="text" id="nombre" name="nombre" required />
+
+<p></p>
+
+    <label for="apellido1">1º Apellido:</label>
+<input type="text" id="apellido1" name="apellido1" required />
+
+<p></p>
+    <label for="apellido2">2º Apellido:</label>
+<input type="text" id="apellido2" name="apellido2"/>
+
+<p></p>
+
+<label for="Fecha de nacimiento">Fecha de nacimiento:</label>
+<input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+
+<p></p>
+
+<label for="edad">Edad:</label>
+<input type="number" id="edad" name="edad" required />
+
+<p></p>
+
+<label for="correo">Correo electrónico:</label>
+<input type="email" id="correo" name="correo" required />
+
+<p></p>
+
+<label for="hobby">Hobby:</label>
+<input type="text" id="hobby" name="hobby" required />
+
+<p></p>
+
+<label for="contraseña">Contraseña:</label>
+<input type="password" id="contraseña" name="contraseña" required />
+
+<p></p>
+
+<label for="contraseña">Confirmar contraseña:</label>
+<input type="password" id="confirmarContraseña" name="confirmarContraseña" required />
+
+
+<p></p>
+
+<button type="submit">Presentarte al mundo</button>
+
+
+
+<script>
+    // ¡Sin window.onload! El script está al final del body
+    document.getElementById("FormularioP").addEventListener("submit", validarFormulario);
+
+    function validarFormulario(event) {
+        event.preventDefault();
+
+        if (!camposObligatorios()) return;
+        if (!validarCorreo()) return;
+        if (!validarFecha()) return;
+        if (!validarEdad()) return;
+        if (!validarPassword()) return;
+
+        crearCuenta();
+    }
+
+    function camposObligatorios() {
+        const ids = ["nombre", "apellido1", "fechaNacimiento", "edad", "correo", "hobby", "contraseña", "confirmarContraseña"];
+        
+        for (let id of ids) {
+            if (!document.getElementById(id).value.trim()) {
+                alert("Error: Debes completar todos los campos obligatorios.");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function validarCorreo() {
+        const correo = document.getElementById("correo").value;
+        const formato = /\S+@\S+\.\S+/;
+
+        if (!formato.test(correo)) {
+            alert("Error: El correo electrónico no tiene un formato válido.");
+            return false;
+        }
+        return true;
+    }
+
+    function validarFecha() {
+        const fecha = new Date(document.getElementById("fechaNacimiento").value);
+        const hoy = new Date();
+
+        if (fecha > hoy) {
+            alert("Error: La fecha de nacimiento no puede ser del futuro.");
+            return false;
+        }
+        return true;
+    }
+
+    function validarEdad() {
+        const edad = parseInt(document.getElementById("edad").value);
+
+        if (edad < 18) {
+            alert("Error: Debes ser mayor de edad para registrarte.");
+            return false;
+        }
+        return true;
+    }
+
+    function validarPassword() {
+        const pass = document.getElementById("contraseña").value;
+        const pass2 = document.getElementById("confirmarContraseña").value;
+
+        if (pass.length < 8) {
+            alert("Error: La contraseña debe tener al menos 8 caracteres.");
+            return false;
+        }
+        if (pass !== pass2) {
+            alert("Error: Las contraseñas no coinciden.");
+            return false;
+        }
+        return true;
+    }
+
+    function crearCuenta() {
+        const nombre = document.getElementById("nombre").value;
+        const apellido = document.getElementById("apellido1").value;
+
+        alert(`Se ha creado correctamente la cuenta de ${nombre} ${apellido}`);
+        document.body.style.backgroundColor = "lightgreen";
+    }
+</script
+
+
+</body>
+</html>
